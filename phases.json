@@ -1,9 +1,50 @@
 [
-  { "id": 442709, "name": "0-PROPOSAL" },
-  { "id": 438692, "name": "1-PRE-DESIGN-SERVICES" },
-  { "id": 438678, "name": "2-SCHEMATIC-DESIGN" },
-  { "id": 445881, "name": "3-DESIGN-DEVELOPMENT" },
-  { "id": 442717, "name": "4-CONSTRUCTION-DOCUMENTS" },
-  { "id": 1102767, "name": "5-TENDERING-NEGOTIATIONS" },
-  { "id": 438672, "name": "6-CONTRACT-ADMINISTRATION" }
+  {
+    "id": 438692,
+    "name": "1-PRE-DESIGN-SERVICES",
+    "excel": {
+      "row": 25,
+      "columns": ["C", "D", "E"]
+    }
+  },
+  {
+    "id": 438678,
+    "name": "2-SCHEMATIC-DESIGN",
+    "excel": {
+      "row": 25,
+      "columns": ["F", "G", "H"]
+    }
+  },
+  {
+    "id": 445881,
+    "name": "3-DESIGN-DEVELOPMENT",
+    "excel": {
+      "row": 25,
+      "columns": ["I", "J", "K"]
+    }
+  },
+  {
+    "id": 442717,
+    "name": "4-CONSTRUCTION-DOCUMENTS",
+    "excel": {
+      "row": 25,
+      "columns": ["L", "M", "N"]
+    }
+  },
+  {
+    "id": 1102767,
+    "name": "5-TENDERING-NEGOTIATIONS",
+    "excel": {
+      "row": 25,
+      "columns": ["O", "P", "Q"]
+    }
+  },
+  {
+    "id": 438672,
+    "name": "6-CONTRACT-ADMINISTRATION",
+    "excel": {
+      "row": 25,
+      "columns": ["R", "S", "T"]
+    }
+  }
 ]

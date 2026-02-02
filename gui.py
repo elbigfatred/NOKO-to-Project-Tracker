@@ -1,81 +1,218 @@
-import tkinter as tk
-from tkinter import ttk
+import json
 import threading
-import time
+import tkinter as tk
+from tkinter import ttk, messagebox
+
+from sync_service import (
+    preview_project_sync,
+    apply_project_sync,
+)
+
+# === LOAD PROJECT CONFIG ===
+with open("projects.json", encoding="utf-8") as f:
+    PROJECTS = json.load(f)
+
+PROJECT = next(p for p in PROJECTS if p["name"] == "TIMBERLINE")
 
 
-class PhaseTrackerApp(tk.Tk):
+class ProjectTrackerGUI(tk.Tk):
     def __init__(self):
         super().__init__()
 
-        self.title("Acre – Phase Tracker")
-        self.geometry("420x200")
-        self.resizable(False, False)
+        self.title("Noko → Project Tracker")
+        self.geometry("720x560")
 
+        self.preview_data = {}
         self._build_ui()
 
+    # ================= UI =================
+
     def _build_ui(self):
-        # --- Container ---
-        container = ttk.Frame(self, padding=20)
-        container.pack(fill="both", expand=True)
+        ttk.Label(
+            self,
+            text="Project Tracker – Prototype",
+            font=("Segoe UI", 16, "bold"),
+        ).pack(pady=10)
 
-        # --- Title ---
-        title = ttk.Label(
-            container,
-            text="Phase Tracker – Demo",
-            font=("Segoe UI", 14, "bold")
+        ttk.Label(
+            self,
+            text=f"Project: {PROJECT['name']}",
+            font=("Segoe UI", 12),
+        ).pack(pady=5)
+
+        self.update_btn = ttk.Button(
+            self,
+            text="Update Project Hours",
+            command=self.run_preview,
         )
-        title.pack(pady=(0, 20))
+        self.update_btn.pack(pady=8)
 
-        # --- Status ---
-        self.status_var = tk.StringVar(value="Status: Idle")
-        status_label = ttk.Label(
-            container,
+        # ---- Status ----
+        self.status_var = tk.StringVar(value="Ready")
+        ttk.Label(
+            self,
             textvariable=self.status_var,
-            font=("Segoe UI", 10)
+            foreground="gray",
+        ).pack(pady=(4, 0))
+
+        self.progress = ttk.Progressbar(
+            self,
+            mode="determinate",
+            length=320,
+            maximum=100,
         )
-        status_label.pack(pady=(0, 20))
+        self.progress.pack(pady=(4, 10))
 
-        # --- Start Button ---
-        self.start_button = ttk.Button(
-            container,
-            text="START",
-            command=self.on_start_clicked
+        # ---- Table ----
+        self.tree = ttk.Treeview(
+            self,
+            columns=("phase", "excel", "noko", "delta"),
+            show="headings",
+            height=12,
         )
-        self.start_button.pack()
 
-    def on_start_clicked(self):
-        # Disable button to prevent double-clicks
-        self.start_button.config(state="disabled")
-        self.status_var.set("Status: Running test...")
+        for col, text, width in [
+            ("phase", "Phase", 260),
+            ("excel", "Excel Hours", 110),
+            ("noko", "Noko Hours", 110),
+            ("delta", "Change", 110),
+        ]:
+            self.tree.heading(col, text=text)
+            self.tree.column(col, width=width, anchor="center")
 
-        # Run work in background thread
-        thread = threading.Thread(target=self.run_test, daemon=True)
-        thread.start()
+        self.tree.column("phase", anchor="w")
+        self.tree.pack(padx=20, pady=10, fill="x")
 
-    def run_test(self):
-        """
-        Placeholder for SharePoint / Graph test.
-        This simulates work so we can prove:
-        - UI remains responsive
-        - Status updates correctly
-        """
+        self.confirm_btn = ttk.Button(
+            self,
+            text="Apply Updates",
+            command=self.apply_updates,
+            state="disabled",
+        )
+        self.confirm_btn.pack(pady=10)
+
+    # ================= PREVIEW =================
+
+    def run_preview(self):
+        self.tree.delete(*self.tree.get_children())
+        self.confirm_btn.config(state="disabled")
+        self.update_btn.config(state="disabled")
+
+        self._start_loading("Fetching Excel & Noko data…")
+
+        threading.Thread(
+            target=self._run_preview_worker,
+            daemon=True,
+        ).start()
+
+    def _run_preview_worker(self):
         try:
-            time.sleep(1.5)  # simulate delay
-            self._update_status("Status: Connected (mock)")
+            preview = preview_project_sync(
+                PROJECT,
+                progress_cb=self._noko_progress_cb,
+            )
+
+            rows = []
+            self.preview_data = {}
+
+            for phase, data in preview.items():
+                self.preview_data[phase] = data["noko"]
+                rows.append(
+                    (phase, data["excel"], data["noko"], data["delta"])
+                )
+
+            self.after(0, lambda r=rows: self._populate_preview(r))
+
         except Exception as e:
-            self._update_status(f"Status: Error – {e}")
+            self.after(
+                0,
+                lambda err=e: messagebox.showerror("Error", str(err))
+            )
         finally:
-            self._enable_start()
+            self.after(0, self._stop_loading)
 
-    def _update_status(self, text):
-        # Tkinter-safe UI update
-        self.after(0, lambda: self.status_var.set(text))
+    def _populate_preview(self, rows):
+        for phase, excel, noko, delta in rows:
+            self.tree.insert(
+                "",
+                "end",
+                values=(
+                    phase,
+                    f"{excel:.2f}",
+                    f"{noko:.2f}",
+                    f"{delta:+.2f}",
+                ),
+            )
 
-    def _enable_start(self):
-        self.after(0, lambda: self.start_button.config(state="normal"))
+        self.confirm_btn.config(state="normal")
+        self.update_btn.config(state="normal")
+        self.status_var.set("Preview ready")
+
+    # ================= APPLY =================
+
+    def apply_updates(self):
+        if not self.preview_data:
+            return
+
+        if not messagebox.askyesno(
+            "Confirm Update",
+            "This will overwrite project hours in Excel.\n\nContinue?",
+        ):
+            return
+
+        self.confirm_btn.config(state="disabled")
+        self.update_btn.config(state="disabled")
+        self._start_loading("Updating Excel…")
+
+        threading.Thread(
+            target=self._apply_updates_worker,
+            daemon=True,
+        ).start()
+
+    def _apply_updates_worker(self):
+        try:
+            apply_project_sync(PROJECT, self.preview_data)
+            self.after(
+                0,
+                lambda: messagebox.showinfo(
+                    "Success", "Project hours updated successfully."
+                ),
+            )
+        except Exception as e:
+            self.after(
+                0,
+                lambda err=e: messagebox.showerror("Update Failed", str(err))
+            )
+        finally:
+            self.after(0, self._stop_loading)
+
+    # ================= HELPERS =================
+
+    def _start_loading(self, message):
+        self.status_var.set(message)
+        self.progress["value"] = 0
+
+    def _stop_loading(self):
+        self.progress["value"] = 100
+        self.update_btn.config(state="normal")
+        self.status_var.set("Ready")
+
+
+    def _set_progress(self, value):
+        self.after(0, lambda: self.progress.config(value=value))
+    
+    def _noko_progress_cb(self, done, total):
+        percent = int((done / total) * 100)
+        self.after(0, lambda: self.progress.config(value=percent))
+        self.after(
+            0,
+            lambda: self.status_var.set(
+                f"Fetching Noko data… page {done} of {total}"
+            )
+        )
+
+
 
 
 if __name__ == "__main__":
-    app = PhaseTrackerApp()
-    app.mainloop()
+    ProjectTrackerGUI().mainloop()

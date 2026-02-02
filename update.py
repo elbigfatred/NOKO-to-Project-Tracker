@@ -1,109 +1,196 @@
-import requests, json, time
+import json
+import requests
 from urllib.parse import urlencode
-import win32com.client as win32
-from time import sleep
+from concurrent.futures import ThreadPoolExecutor
+import re
+from time import perf_counter
 
-# === CONFIG ===
-TOKEN = "jd576zjarad5tu0ayztgyeawgkle284-rwwnlrfvq7pugi0m6p80fz2b29e57r5"
+# =========================
+# CONFIG
+# =========================
+
 BASE_URL = "https://api.nokotime.com/v2"
-NOKO_HEADERS = {"X-NokoToken": TOKEN}
+HEADERS = {
+    "X-NokoToken": "jd576zjarad5tu0ayztgyeawgkle284-rwwnlrfvq7pugi0m6p80fz2b29e57r5"
+}
 
-WORKBOOK_NAME = "Acre_Time_Tracking.xlsx"
-SHEET_NAME = "Project Hours"
+DEBUG = True   # flip to False when you're done tuning
+MAX_WORKERS = 6
+PARALLEL_THRESHOLD = 7  # pages
 
-# === LOAD PROJECTS + PHASES ===
-with open("projects.json", encoding="utf-8") as f:
-    projects = json.load(f)
+def log(msg):
+    if DEBUG:
+        print(msg)
+
+
+# =========================
+# LOAD PHASES
+# =========================
 
 with open("phases.json", encoding="utf-8") as f:
-    phase_data = json.load(f)
+    PHASES = json.load(f)
 
-PHASE_TAGS = {p["id"]: p["name"] for p in phase_data}
-ALL_PHASE_NAMES = list(PHASE_TAGS.values()) + ["Untagged", "⚠️ MULTIPLE"]
+PHASE_TAGS = {p["id"]: p["name"] for p in PHASES}
 
-# === CONNECT TO OPEN EXCEL ===
-excel = win32.Dispatch("Excel.Application")
-excel.Visible = True
-wb = excel.Workbooks(WORKBOOK_NAME)
-ws = wb.Sheets(SHEET_NAME)
+log(f"[INIT] Loaded {len(PHASE_TAGS)} phase tags")
 
-# === HELPER FUNCTIONS ===
-def compute_incremental_totals(entries, totals):
-    """Add a batch of entries to running totals."""
+
+# =========================
+# LINK HEADER PARSING
+# =========================
+
+def extract_last_page(link_header: str) -> int:
+    if not link_header:
+        log("[PAGINATION] No Link header → assuming 1 page")
+        return 1
+
+    log(f"[PAGINATION] Raw Link header: {link_header}")
+
+    match = re.search(
+        r'page=(\d+)[^>]*>;\s*rel="last"',
+        link_header
+    )
+
+    if match:
+        last = int(match.group(1))
+        log(f"[PAGINATION] Detected last page: {last}")
+        return last
+
+    log('[PAGINATION] No rel="last" found → assuming 1 page')
+    return 1
+
+
+# =========================
+# PAGE FETCH
+# =========================
+
+def fetch_page(project_id: int, page: int):
+    query = urlencode({
+        "project_ids": str(project_id),
+        "page": page,
+    })
+
+    url = f"{BASE_URL}/entries?{query}"
+
+    log(f"[REQUEST] GET {url}")
+
+    start = perf_counter()
+    r = requests.get(url, headers=HEADERS)
+    elapsed = perf_counter() - start
+
+    log(f"[RESPONSE] Status {r.status_code} in {elapsed:.2f}s")
+
+    r.raise_for_status()
+
+    data = r.json()
+    link = r.headers.get("Link", "")
+
+    log(f"[DATA] Page {page}: {len(data)} entries")
+    if link:
+        log(f"[HEADERS] Link: {link}")
+
+    return data, link
+
+
+# =========================
+# ENTRY FETCH (PARALLEL)
+# =========================
+
+def fetch_all_entries_parallel(project_id: int, progress_cb=None):
+    log(f"\n[FETCH] Starting entry fetch for project {project_id}")
+
+    entries = []
+
+    # ---- Page 1 (always sequential) ----
+    page1, link = fetch_page(project_id, 1)
+    entries.extend(page1)
+
+    last_page = extract_last_page(link)
+
+    if progress_cb:
+        progress_cb(1, last_page)
+
+    # ---- Small projects → sequential ----
+    if last_page < PARALLEL_THRESHOLD:
+        log(f"[MODE] Sequential fetch ({last_page} pages total)")
+        for page in range(2, last_page + 1):
+            batch, _ = fetch_page(project_id, page)
+            entries.extend(batch)
+            if progress_cb:
+                progress_cb(page, last_page)
+
+        log(f"[FETCH COMPLETE] Total entries: {len(entries)}")
+        return entries
+
+    # ---- Large projects → parallel ----
+    log(
+        f"[MODE] Parallel fetch ({last_page} pages, "
+        f"workers={MAX_WORKERS})"
+    )
+
+    pages = list(range(2, last_page + 1))
+    completed = 1
+
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+        for batch, _ in executor.map(
+            lambda p: fetch_page(project_id, p),
+            pages,
+        ):
+            entries.extend(batch)
+            completed += 1
+            if progress_cb:
+                progress_cb(completed, last_page)
+
+    log(f"[FETCH COMPLETE] Total entries: {len(entries)}")
+    return entries
+
+
+# =========================
+# PHASE AGGREGATION
+# =========================
+
+def get_noko_phase_hours_parallel(project_id: int, progress_cb=None):
+    """
+    Returns:
+        { phase_name: hours }
+    """
+
+    start = perf_counter()
+    entries = fetch_all_entries_parallel(
+        project_id,
+        progress_cb=progress_cb,
+    )
+    fetch_time = perf_counter() - start
+
+    log(f"\n[AGGREGATION] Aggregating {len(entries)} entries")
+    log(f"[TIMING] Total fetch time: {fetch_time:.2f}s")
+
+    totals = {p["name"]: 0 for p in PHASES}
+    unmatched_entries = 0
+
     for e in entries:
         minutes = e.get("minutes", 0)
         tag_ids = [t["id"] for t in e.get("tags", [])]
-        matched = [PHASE_TAGS[i] for i in tag_ids if i in PHASE_TAGS]
-        if len(matched) == 0:
-            phase = "Untagged"
-        elif len(matched) == 1:
-            phase = matched[0]
-        else:
-            phase = "⚠️ MULTIPLE"
-        totals[phase] += minutes
-    return totals
 
-def write_totals_live(row, name, pid, totals):
-    ws.Cells(row, 1).Value = name
-    ws.Cells(row, 2).Value = pid
-    for i, phase in enumerate(ALL_PHASE_NAMES, start=3):
-        ws.Cells(row, i).Value = round(totals.get(phase, 0) / 60, 2)
-    excel.Calculate()
-    sleep(0.1)
+        matched = False
+        for tag_id in tag_ids:
+            if tag_id in PHASE_TAGS:
+                totals[PHASE_TAGS[tag_id]] += minutes
+                matched = True
 
-# === WRITE HEADERS (once) ===
-headers = ["Project Name", "Project ID"] + ALL_PHASE_NAMES
-for col, header in enumerate(headers, start=1):
-    ws.Cells(1, col).Value = header
-ws.Rows(1).Font.Bold = True
+        if not matched:
+            unmatched_entries += 1
 
-# === MAIN LOOP ===
-overall_start = time.time()
-row = 2
+    log(f"[AGGREGATION] Entries with no phase tag: {unmatched_entries}")
 
-for idx, project in enumerate(projects, start=1):
-    name, pid = project["name"], project["id"]
-    print(f"\n→ ({idx}/{len(projects)}) {name}")
+    result = {
+        phase: round(minutes / 60, 2)
+        for phase, minutes in totals.items()
+        if minutes > 0
+    }
 
-    start = time.time()
-    page = 1
-    totals = {name: 0 for name in ALL_PHASE_NAMES}
-    totals["Untagged"] = 0
-    totals["⚠️ MULTIPLE"] = 0
-    entry_count = 0
+    log("[RESULT] Phase totals (hours):")
+    for k, v in result.items():
+        log(f"  - {k}: {v}")
 
-    while True:
-        url = f"{BASE_URL}/entries?{urlencode({'project_ids': pid})}&page={page}"
-        r = requests.get(url, headers=NOKO_HEADERS)
-        if r.status_code == 429:
-            print("   ⚠️ Rate limited — sleeping 5 s...")
-            sleep(5)
-            continue
-        if r.status_code != 200:
-            print(f"   ❌ {r.status_code} fetching page {page}")
-            break
-
-        batch = r.json()
-        if not batch:
-            break
-        entry_count += len(batch)
-        totals = compute_incremental_totals(batch, totals)
-
-        # live write partial totals
-        write_totals_live(row, name, pid, totals)
-        print(f"   page {page}: {len(batch)} entries (running total {entry_count})")
-
-        link = r.headers.get("Link", "")
-        if 'rel="next"' not in link:
-            break
-        page += 1
-        sleep(0.3)
-
-    project_time = time.time() - start
-    print(f"✓ {name} completed in {project_time:.2f}s ({entry_count} entries)")
-    row += 1
-    sleep(0.6)
-
-total_time = time.time() - overall_start
-ws.Columns.AutoFit()
-print(f"\n✅ All {len(projects)} projects updated in {total_time/60:.2f} minutes.")
+    return result

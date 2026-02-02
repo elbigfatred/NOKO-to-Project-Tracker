@@ -1,0 +1,55 @@
+{
+    "AccessToken": {
+        "a0f3236b-3bb4-4b28-bf3c-51cc848327d1.8ba38030-49b5-46b5-a306-05c75f62fc1f-login.microsoftonline.com-accesstoken-b1a865f1-14d1-47fb-8987-5b57136e8480-8ba38030-49b5-46b5-a306-05c75f62fc1f-files.read files.read.all files.readwrite user.read email openid profile": {
+            "credential_type": "AccessToken",
+            "secret": "eyJ0eXAiOiJKV1QiLCJub25jZSI6Illua2ltS2xXWWtmd3Y3ZWU2bng0ekRPdTZyTWFMZFI1LWhCS3JjdHVqdWMiLCJhbGciOiJSUzI1NiIsIng1dCI6IlBjWDk4R1g0MjBUMVg2c0JEa3poUW1xZ3dNVSIsImtpZCI6IlBjWDk4R1g0MjBUMVg2c0JEa3poUW1xZ3dNVSJ9.eyJhdWQiOiIwMDAwMDAwMy0wMDAwLTAwMDAtYzAwMC0wMDAwMDAwMDAwMDAiLCJpc3MiOiJodHRwczovL3N0cy53aW5kb3dzLm5ldC84YmEzODAzMC00OWI1LTQ2YjUtYTMwNi0wNWM3NWY2MmZjMWYvIiwiaWF0IjoxNzY5MDk2MzMwLCJuYmYiOjE3NjkwOTYzMzAsImV4cCI6MTc2OTEwMTYxOCwiYWNjdCI6MCwiYWNyIjoiMSIsImFjcnMiOlsicDEiXSwiYWlvIjoiQVdRQW0vOGJBQUFBYmo1OHMrUk9VNURoY3Ixb0dDTTZlTy9oT1RnR1dMMDBOS3FIWnVxRGxIVGVDVmpyM0Rva2Z2dkVKUVlmZWNSbjBQbG5sTUM0NG51eTB5SHVidW5MOWFEWTVQRDlMZVR1M0RWbVFzRXgrUkR0MVVwVXh5cXJFQ2E4R1lKUW8ydGkiLCJhbXIiOlsicHdkIiwibWZhIl0sImFwcF9kaXNwbGF5bmFtZSI6IlRFU1RJTkcgUHJvamVjdCBUcmFja2VyIiwiYXBwaWQiOiJiMWE4NjVmMS0xNGQxLTQ3ZmItODk4Ny01YjU3MTM2ZTg0ODAiLCJhcHBpZGFjciI6IjAiLCJmYW1pbHlfbmFtZSI6IlNwZW5jZXIiLCJnaXZlbl9uYW1lIjoiVG9tIiwiaWR0eXAiOiJ1c2VyIiwiaXBhZGRyIjoiMTk5LjU5LjEzNS4yMDciLCJuYW1lIjoiVG9tIFNwZW5jZXIiLCJvaWQiOiJhMGYzMjM2Yi0zYmI0LTRiMjgtYmYzYy01MWNjODQ4MzI3ZDEiLCJwbGF0ZiI6IjE0IiwicHVpZCI6IjEwMDMyMDA1MDdFMzVCNEIiLCJyaCI6IjEuQVZnQU1JQ2ppN1ZKdFVhakJnWEhYMkw4SHdNQUFBQUFBQUFBd0FBQUFBQUFBQUJZQUxwWUFBLiIsInNjcCI6IkZpbGVzLlJlYWQgRmlsZXMuUmVhZC5BbGwgRmlsZXMuUmVhZFdyaXRlIFVzZXIuUmVhZCBwcm9maWxlIG9wZW5pZCBlbWFpbCIsInNpZCI6IjAwMTJhNThhLWZmMzYtZTg4Ny1lN2U0LTQ5OTc4Yjc4ZWI3ZCIsInN1YiI6IkMzamg5SkpoSHBnZEhZUHAyaUQ4QVVLekFnYl9uY05wZERZczNhbDlUczAiLCJ0ZW5hbnRfcmVnaW9uX3Njb3BlIjoiTkEiLCJ0aWQiOiI4YmEzODAzMC00OWI1LTQ2YjUtYTMwNi0wNWM3NWY2MmZjMWYiLCJ1bmlxdWVfbmFtZSI6InRvbUB0aGVhY3JlLmNhIiwidXBuIjoidG9tQHRoZWFjcmUuY2EiLCJ1dGkiOiJOWkI4bU9ZRXRrYUxKU05mcV9OV0FBIiwidmVyIjoiMS4wIiwid2lkcyI6WyJiNzlmYmY0ZC0zZWY5LTQ2ODktODE0My03NmIxOTRlODU1MDkiXSwieG1zX2FjZCI6MTc2OTAyNjc1NiwieG1zX2FjdF9mY3QiOiIzIDkiLCJ4bXNfZnRkIjoiZTluVjJfZUR5b1ZadzJuaTZwR193WHQ4Sm51c2UxRWtQS0lLVWl1WDBtSUJkWE4zWlhOME15MWtjMjF6IiwieG1zX2lkcmVsIjoiMSAxMCIsInhtc19zdCI6eyJzdWIiOiJNUUhpWFJjOUxIVDdmYzJmeUhxbElnaWNfdGczT0NreEdBallpWGJWd19zIn0sInhtc19zdWJfZmN0IjoiMTAgMyIsInhtc190Y2R0IjoxNTcyOTY1MDI3LCJ4bXNfdG50X2ZjdCI6IjMgNCJ9.XpSmGcak3ksTwS2kl3azdDZMpdXJ_YKuYIrfDgJdDEJ_bzdza07GexQwcCILJw-ac4PS8G9cdOkVv2cA3XBqlxELhktByIzNBc1ESUEXtEM5Lc9ONXJbcFL-7mhyDmLoJTwW72C_fp0N9L5WZXSbr2qf840vvvVxOo7KL80Kfe5SH8bpicGvjVocy3N9W7o2gBFcBqZCN1VKKYjuzvFvOPDAfQiL0wcgjqdUYKl9hJgcV0QTpSHXcDQH4SJxL0pGxhVqHZJPZwbNaURHO5fnE6_VySDUMrIzpzJbZCoQ8boaLNJcTlIENjDKn3HM6QIlx2Zx1J9Gk2-Oigz3MAutVQ",
+            "home_account_id": "a0f3236b-3bb4-4b28-bf3c-51cc848327d1.8ba38030-49b5-46b5-a306-05c75f62fc1f",
+            "environment": "login.microsoftonline.com",
+            "client_id": "b1a865f1-14d1-47fb-8987-5b57136e8480",
+            "target": "Files.Read Files.Read.All Files.ReadWrite User.Read email openid profile",
+            "realm": "8ba38030-49b5-46b5-a306-05c75f62fc1f",
+            "token_type": "Bearer",
+            "cached_at": "1769096631",
+            "expires_on": "1769101618",
+            "extended_expires_on": "1769101618"
+        }
+    },
+    "Account": {
+        "a0f3236b-3bb4-4b28-bf3c-51cc848327d1.8ba38030-49b5-46b5-a306-05c75f62fc1f-login.microsoftonline.com-8ba38030-49b5-46b5-a306-05c75f62fc1f": {
+            "home_account_id": "a0f3236b-3bb4-4b28-bf3c-51cc848327d1.8ba38030-49b5-46b5-a306-05c75f62fc1f",
+            "environment": "login.microsoftonline.com",
+            "realm": "8ba38030-49b5-46b5-a306-05c75f62fc1f",
+            "local_account_id": "a0f3236b-3bb4-4b28-bf3c-51cc848327d1",
+            "username": "tom@theacre.ca",
+            "authority_type": "MSSTS",
+            "account_source": "urn:ietf:params:oauth:grant-type:device_code"
+        }
+    },
+    "IdToken": {
+        "a0f3236b-3bb4-4b28-bf3c-51cc848327d1.8ba38030-49b5-46b5-a306-05c75f62fc1f-login.microsoftonline.com-idtoken-b1a865f1-14d1-47fb-8987-5b57136e8480-8ba38030-49b5-46b5-a306-05c75f62fc1f-": {
+            "credential_type": "IdToken",
+            "secret": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6IlBjWDk4R1g0MjBUMVg2c0JEa3poUW1xZ3dNVSJ9.eyJhdWQiOiJiMWE4NjVmMS0xNGQxLTQ3ZmItODk4Ny01YjU3MTM2ZTg0ODAiLCJpc3MiOiJodHRwczovL2xvZ2luLm1pY3Jvc29mdG9ubGluZS5jb20vOGJhMzgwMzAtNDliNS00NmI1LWEzMDYtMDVjNzVmNjJmYzFmL3YyLjAiLCJpYXQiOjE3NjkwOTYzMzAsIm5iZiI6MTc2OTA5NjMzMCwiZXhwIjoxNzY5MTAwMjMwLCJuYW1lIjoiVG9tIFNwZW5jZXIiLCJvaWQiOiJhMGYzMjM2Yi0zYmI0LTRiMjgtYmYzYy01MWNjODQ4MzI3ZDEiLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJ0b21AdGhlYWNyZS5jYSIsInJoIjoiMS5BVmdBTUlDamk3Vkp0VWFqQmdYSFgyTDhIX0ZscUxIUkZQdEhpWWRiVnhOdWhJQllBTHBZQUEuIiwic2lkIjoiMDAxMmE1OGEtZmYzNi1lODg3LWU3ZTQtNDk5NzhiNzhlYjdkIiwic3ViIjoiTVFIaVhSYzlMSFQ3ZmMyZnlIcWxJZ2ljX3RnM09Da3hHQWpZaVhiVndfcyIsInRpZCI6IjhiYTM4MDMwLTQ5YjUtNDZiNS1hMzA2LTA1Yzc1ZjYyZmMxZiIsInV0aSI6Ik5aQjhtT1lFdGthTEpTTmZxX05XQUEiLCJ2ZXIiOiIyLjAifQ.L0CKMlbVOMpFEPb8Or_ulxX00Kk1M7JCbXJ4MHaBVASBqgfvjtIwUMJ_FUTqNWs7IuZd1T4nX8ZBGMNyEXJs0QEjehUCwLaP5PVvV9u5DmJVjOBqoGleg6Jos_42UdP06z7EoQogwu3lZsN62wlq4ypnnUCxByT7WrDTQlGfP0AVEbDF1xfsg-vo6YtXpZupdhFcXIgCFBGneb9AxkCPVKUiBqaJJ0qbZQZG1_jHMa6Q3ItqROUTu65FZ_RI1DtGjErssoXVWwvPCRLHajHbfavsvCvRAaDfOhSmKSf1GWQZjXr0kCH4eGhlbh3ZruKL47QyRtPWFw77hW2TCWUiZg",
+            "home_account_id": "a0f3236b-3bb4-4b28-bf3c-51cc848327d1.8ba38030-49b5-46b5-a306-05c75f62fc1f",
+            "environment": "login.microsoftonline.com",
+            "realm": "8ba38030-49b5-46b5-a306-05c75f62fc1f",
+            "client_id": "b1a865f1-14d1-47fb-8987-5b57136e8480"
+        }
+    },
+    "RefreshToken": {
+        "a0f3236b-3bb4-4b28-bf3c-51cc848327d1.8ba38030-49b5-46b5-a306-05c75f62fc1f-login.microsoftonline.com-refreshtoken-b1a865f1-14d1-47fb-8987-5b57136e8480--files.read files.read.all files.readwrite user.read email openid profile": {
+            "credential_type": "RefreshToken",
+            "secret": "1.AVgAMICji7VJtUajBgXHX2L8H_FlqLHRFPtHiYdbVxNuhIBYALpYAA.BQABAwEAAAADAOz_BQD0_3lbnJh9QIa1Gv1dMkqI6kXJmLFKbD1OZ95onWl64JRzj1uJcAW4MHqiF4L_B9ofZ5NfJL6ZA7odX6nkEQ8zW6ruO-TbyxhGKyVtx90dwwn3K9Wyg0lEHS08V-prqlpCx5Wlvf_1Byd-xn9IVKd7E2r_1AWjkBr8Klg8NEbwL2yXKCv9s7H6l7Cz2F93JdSS-De0TcCQZZONaO_k4Q9um5-6qatMNx1pr-kT2GLSjn_HOAQP4vGRRmv2efIM9ZceivM9qJHoTFUR1N0MFXZTB2Vt-UpXQf-mqCo1WcfmiWaeApdiDwFodtBe3eorEhJ0dPvaiuzUz1BGg6KtUv2Yp9oOv8qhQcHBCdNeXn0aq2n-wpxm9Jk4GiwQ6De1KXibFkOYqLHI0ggn6DxQ8_3XpIy43BT88WqgAPhwWqzP3JU2zADP7_tKttodPXM4TDbEiPI_cOvDMTe9WaB_g0jP9LwPwUlYOMaqAU8kfmJsIddjp9ZuCLcfOOGDjzJCPHPl4ksZDlZoAswNI3mrVDClTnvy7xHNfvvv39n-CndbAnnvWekzlHPogOKB9ZD3VZleMIniGXq8aQ3x27uDifCeo7GDAIHSPmXfqU4ekyo-EiDig6-m4PKjhQsXEIKVkirMyMz2cSaekdyUVnFi4aXYWgwYSyepBoaD_aap_Edw7hnWEn_e89bl3I5_m9AIcY3kXpQBKHSidfYjJr6VxXV9iWcM4q7MfTsGor-q9lESI-Zl7lepO4X53DXPdaNFpk30E9gtmPZn41jjZEDs-DMBIq8zMYFzy6WSpI5dTGudrwKRW1iSzz0d32kBi1jYJI5Kpta6fSaDMo3iUAImt-YXEWEU_NwWtcjDorD9Z_SWlVSgfDjnI_qQtrNjYKBOGzdQmnovXwzwJc0EIr2rDBS-32QeEe0wVSlGBZtxY6lT-kfzS4vkwfseGHpDcqSKL7Kn1cxaq1mCUvoWa7QGMF3jtBkQf-zt9HA0XiEVi2GAGVkOcrIaGmuvCfKV0NNVNakP-wyv5via4LXWYqYsRBkNdob1Z1Mw3x8IftXs23dDiri59QRS2SAMNYU1OgLI__HJJ4BpmWYBWzDl8uJjHY4Ipobewyj2YPEm47ewP8Fk8lYpEjHkSPXNpmfOxU5mN9v9woOw-0wOBGYq-8TH26SYqKV6e3jtxlNu1DbntWx_jwTahDSnvh1bv243qVUo4EN76ZWd5FqWvvdyDmTgabKTpdmQzHaIONH1dS2WNsYg_7wxwm0CWvV_DUspb8TOY18pdoJYweZU4nlJnbrGCafq8k7yo2WWghHv9c2J0ojRwCRnR1JPQipN2C0R5jFVKcG_4DG46UOjguCGeKSAv_m0TwXpcMEmhSoAYAwV",
+            "home_account_id": "a0f3236b-3bb4-4b28-bf3c-51cc848327d1.8ba38030-49b5-46b5-a306-05c75f62fc1f",
+            "environment": "login.microsoftonline.com",
+            "client_id": "b1a865f1-14d1-47fb-8987-5b57136e8480",
+            "target": "Files.Read Files.Read.All Files.ReadWrite User.Read email openid profile",
+            "last_modification_time": "1769096631"
+        }
+    },
+    "AppMetadata": {
+        "appmetadata-login.microsoftonline.com-b1a865f1-14d1-47fb-8987-5b57136e8480": {
+            "client_id": "b1a865f1-14d1-47fb-8987-5b57136e8480",
+            "environment": "login.microsoftonline.com"
+        }
+    }
+}

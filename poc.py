@@ -62,8 +62,8 @@ def compute_phase_totals(entries):
 
 # === MAIN LOOP ===
 for project in projects:
-    project_name = project["name"]
-    project_id = project["id"]
+    project_name = project["noko_name"]
+    project_id = project["noko_id"]
     print(f"\n==================== {project_name} ====================")
     entries = fetch_all_entries(project_id)
     print(f"📥 {len(entries)} entries fetched.")
